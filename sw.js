@@ -27,6 +27,8 @@ self.addEventListener('fetch', e => {
   const r = e.request;
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
+  /* version.txt siempre de internet: con él la página sabe si hay versión nueva */
+  if (u.pathname.endsWith('/version.txt')) return;
   if (r.mode === 'navigate' && u.origin === location.origin) {
     e.respondWith(new Promise(resolve => {
       let done = false;
